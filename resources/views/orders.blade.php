@@ -42,10 +42,18 @@ dialog label input,dialog label select{display:block;width:100%}
     <option value="delivered">Delivered</option>
     <option value="cancelled">Cancelled</option>
   </select>
+
+    <label>Payment
+    <select name="payment_received">
+        <option value="0">Not received</option>
+        <option value="1">Received</option>
+    </select>
+    </label>
+
   <p id="message" role="status">Loading orders…</p>
   <div class="scroll">
     <table>
-      <thead><tr><th>#</th><th>Customer</th><th>Rice</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+      <thead><tr><th>#</th><th>Customer</th><th>Rice</th><th>Total</th><th>Status</th><th>Payment</th><th>Actions</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -57,10 +65,18 @@ dialog label input,dialog label select{display:block;width:100%}
     <label>Phone <input name="phone" type="tel" required maxlength="20"></label>
     <label>Address <input name="address" required maxlength="255"></label>
     <label>Rice <input name="product" required maxlength="60" value="Super Kernel Rice"></label>
-    <label>Bag size <select name="bag_kg"><option value="5">5 kg</option><option value="10">10 kg</option></select></label>
+    <label>Bag size (kg) <input name="bag_kg" type="number" min="1" max="25" step="1" value="5" required></label>
     <label>Number of bags <input name="quantity" type="number" min="1" max="1000" value="1" required></label>
     <label>Price per kg (Rs.) <input name="rate_per_kg" type="number" min="1" step="0.01" value="380" required></label>
     <label>Status <select name="status"><option value="pending">Pending</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></label>
+    <label>Payment
+    <select name="payment_received">
+        <option value="0">Not received</option>
+        <option value="1">Received</option>
+    </select>
+    </label>
+    
+    
     <p class="error" id="error" role="alert"></p>
     <button class="primary">Save order</button>
     <button type="button" id="cancel">Cancel</button>

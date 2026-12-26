@@ -8,9 +8,11 @@ class Order extends Model
 {
     // total is left out on purpose: only the server sets it
     protected $fillable = [
-        'customer_name', 'phone', 'address', 'product',
-        'bag_kg', 'quantity', 'rate_per_kg', 'status',
+    'customer_name', 'phone', 'address', 'product',
+    'bag_kg', 'quantity', 'rate_per_kg', 'status', 'payment_received',
     ];
+
+    protected $casts = ['payment_received' => 'boolean'];
 
     protected static function booted(): void
     {

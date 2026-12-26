@@ -66,6 +66,7 @@ function render() {
     cell(row, `${order.product}: ${order.quantity} × ${order.bag_kg} kg`);
     cell(row, `Rs. ${Number(order.total).toLocaleString('en-PK')}`);
     cell(row, order.status);
+    cell(row, order.payment_received ? 'Received' : 'Not received');
     cell(row, '').append(
       button('Edit', '', () => openForm(order)),
       button('Delete', 'danger', () => remove(order)),
@@ -79,7 +80,11 @@ function openForm(order = null) {
   editingId = order?.id ?? null;
   $('heading').textContent = order ? `Edit order #${order.id}` : 'Add order';
   if (order) {
-    for (const field of form.querySelectorAll('[name]')) field.value = order[field.name];
+    for (const field of form.querySelectorAll('[name]')) {
+    const value = order[field.name];
+    // the dropdown uses "1" and "0", but the server sends true and false
+    field.value = typeof value === 'boolean' ? Number(value) : value;
+    }
   }
   dialog.showModal();
 }
