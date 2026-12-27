@@ -66,7 +66,11 @@ function render() {
     cell(row, `${order.product}: ${order.quantity} × ${order.bag_kg} kg`);
     cell(row, `Rs. ${Number(order.total).toLocaleString('en-PK')}`);
     cell(row, order.status);
-    cell(row, order.payment_received ? 'Received' : 'Not received');
+   const label = order.payment_received ? 'Received' : 'Not received';
+    const date = order.payment_date
+      ? ` (${order.payment_received ? 'on' : 'due'} ${order.payment_date})`
+      : '';
+    cell(row, label + date);
     cell(row, '').append(
       button('Edit', '', () => openForm(order)),
       button('Delete', 'danger', () => remove(order)),
@@ -86,8 +90,17 @@ function openForm(order = null) {
     field.value = typeof value === 'boolean' ? Number(value) : value;
     }
   }
+  updateDateField();
+  dialog.showModal();
   dialog.showModal();
 }
+function updateDateField() {
+  const received = form.elements.payment_received.value === '1';
+  $('dateLabel').textContent = received ? 'Received date' : 'Expected payment date';
+  form.elements.payment_date.required = !received;
+}
+
+form.elements.payment_received.addEventListener('change', updateDateField);
 
 async function remove(order) {
   if (!confirm(`Delete order #${order.id} for ${order.customer_name}?`)) return;

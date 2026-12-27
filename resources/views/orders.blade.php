@@ -75,6 +75,9 @@ dialog label input,dialog label select{display:block;width:100%}
         <option value="1">Received</option>
     </select>
     </label>
+    <label><span id="dateLabel">Expected payment date</span>
+      <input name="payment_date" type="date">
+    </label>
     
     
     <p class="error" id="error" role="alert"></p>

@@ -12,7 +12,10 @@ class Order extends Model
     'bag_kg', 'quantity', 'rate_per_kg', 'status', 'payment_received',
     ];
 
-    protected $casts = ['payment_received' => 'boolean'];
+    protected $casts = [
+        'payment_received' => 'boolean',
+        'payment_date' => 'date:Y-m-d',
+    ];
 
     protected static function booted(): void
     {

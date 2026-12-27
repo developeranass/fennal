@@ -41,6 +41,7 @@ class OrderController extends Controller
             'product' => ['required', 'string', 'max:60'],
             'bag_kg' => ['required', 'integer', 'min:1', 'max:25'],
             'payment_received' => ['required', 'boolean'], 
+            'payment_date' => ['nullable', 'required_if:payment_received,0', 'date'],
             'quantity' => ['required', 'integer', 'min:1', 'max:1000'],
             'rate_per_kg' => ['required', 'numeric', 'min:1', 'max:100000'],
             'status' => ['required', Rule::in(['pending', 'delivered', 'cancelled'])],
