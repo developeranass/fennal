@@ -15,7 +15,9 @@ button{display:block;margin-top:12px;padding:8px 16px;border:0;border-radius:4px
 <body>
 <form method="post" action="/login">
   @csrf
-  <h1>Fennel Rice</h1>
+  <div style="background:#1f4d36;text-align:center;padding:16px;border-radius:4px;margin-bottom:16px">
+  <img src="{{ asset('images/logo.png') }}" alt="Fennel Premium Rice" width="180">
+  </div>
   @error('email') <p class="error" role="alert">{{ $message }}</p> @enderror
   <label>Email <input type="email" name="email" value="{{ old('email') }}" required autofocus></label>
   <label>Password <input type="password" name="password" required></label>
