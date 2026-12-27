@@ -72,6 +72,7 @@ function render() {
       : '';
     cell(row, label + date);
     cell(row, '').append(
+      button('Invoice', '', () => window.open(`/orders/${order.id}/invoice`, '_blank')),
       button('Edit', '', () => openForm(order)),
       button('Delete', 'danger', () => remove(order)),
     );

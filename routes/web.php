@@ -13,4 +13,5 @@ Route::middleware('auth')->group(function () {
     Route::view('/', 'orders');
     Route::apiResource('orders', OrderController::class)->except('show');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+    Route::get('/orders/{order}/invoice', fn (\App\Models\Order $order) => view('invoice', compact('order')));
 });
