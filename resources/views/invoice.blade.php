@@ -57,9 +57,45 @@ th,td{padding:12px;border-bottom:1px solid #ccc;text-align:left}
 
 <p>Thank you for your order.</p>
 
+
+@php
+    $phone = preg_replace('/\D/', '', $order->phone);                 // digits only
+    $phone = preg_replace('/^00/', '', $phone);                       // 0092... to 92...
+    $phone = preg_replace('/^(0(?=3)|(?=3\d{9}$))/', '92', $phone);   // 03xx or 3xx to 923xx
+
+    $payment = $order->payment_received ? 'Received' : 'Not received';
+    if ($order->payment_date) {
+        $payment .= ($order->payment_received ? ' on ' : ', due ') . $order->payment_date->format('d M Y');
+    }
+
+    $message = implode("\n", array_filter([
+        '*Fennel Premium Rice*',
+        'Invoice: FR-' . str_pad($order->id, 5, '0', STR_PAD_LEFT),
+        'Date: ' . $order->created_at->timezone('Asia/Karachi')->format('d M Y'),
+        '',
+        'Customer: ' . $order->customer_name,
+        'Address: ' . $order->address,
+        '',
+        $order->product,
+        $order->quantity . ' x ' . $order->bag_kg . ' kg @ Rs. ' . number_format($order->rate_per_kg, 2) . '/kg',
+        '*Total: Rs. ' . number_format($order->total, 2) . '*',
+        '',
+        'Payment: ' . $payment,
+        $order->status === 'cancelled' ? '*ORDER CANCELLED*' : null,
+        'Thank you for your order.',
+    ], fn ($line) => $line !== null));   // keeps the blank lines
+
+    $whatsappUrl = 'https://wa.me/' . $phone . '?text=' . rawurlencode($message);
+@endphp
+
+
+
+
+
 <div class="no-print">
   <button id="jpeg">Download JPEG</button>
   <button onclick="window.print()">Print / Save PDF</button>
+  <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener">Send on WhatsApp</a>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
