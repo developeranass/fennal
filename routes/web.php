@@ -14,4 +14,11 @@ Route::middleware('auth')->group(function () {
     Route::apiResource('orders', OrderController::class)->except('show');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/orders/{order}/invoice', fn (\App\Models\Order $order) => view('invoice', compact('order')));
+
+    /* Inventory */
+    Route::view('/inventory', 'inventory');
+    Route::apiResource('stocks', \App\Http\Controllers\StockController::class)->except('show');
+
+
+
 });

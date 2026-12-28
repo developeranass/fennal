@@ -30,6 +30,7 @@ dialog label input,dialog label select{display:block;width:100%}
 <header>
   <h1><img src="{{ asset('images/logo.png') }}" alt="Fennel Premium Rice orders" height="90"></h1>
   <div style="display:flex;gap:8px">
+    <a href="/inventory" style="color:#fff;align-self:center">Inventory</a>
     <button class="primary" id="add">Add order</button>
     <form method="post" action="/logout">@csrf<button>Log out</button></form>
   </div>
