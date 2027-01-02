@@ -65,10 +65,11 @@ dialog label input,dialog label select{display:block;width:100%}
     <label>Customer name <input name="customer_name" required maxlength="100"></label>
     <label>Phone <input name="phone" type="tel" required maxlength="20"></label>
     <label>Address <input name="address" required maxlength="255"></label>
-    <label>Rice <input name="product" required maxlength="60" value="Super Kernel Rice"></label>
-    <label>Bag size (kg) <input name="bag_kg" type="number" min="1" max="25" step="1" value="5" required></label>
-    <label>Number of bags <input name="quantity" type="number" min="1" max="1000" value="1" required></label>
-    <label>Price per kg (Rs.) <input name="rate_per_kg" type="number" min="1" step="0.01" value="380" required></label>
+    
+    <div id="items"></div>
+    <button type="button" id="addItem">+ Add product</button>
+    <p><strong id="orderTotal"></strong></p>
+
     <label>Status <select name="status"><option value="pending">Pending</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></label>
     <label>Payment
     <select name="payment_received">
@@ -86,6 +87,19 @@ dialog label input,dialog label select{display:block;width:100%}
     <button type="button" id="cancel">Cancel</button>
   </form>
 </dialog>
+
+<template id="itemTemplate">
+  <fieldset>
+    <label>Rice <input data-field="product" required maxlength="60" value="Super Kernel Rice"></label>
+    <label>Bag size (kg) <input data-field="bag_kg" type="number" min="1" max="25" value="5" required></label>
+    <label>Number of bags <input data-field="quantity" type="number" min="1" max="1000" value="1" required></label>
+    <label>Price per kg (Rs.) <input data-field="rate_per_kg" type="number" min="1" step="0.01" value="380" required></label>
+    <button type="button" data-remove>Remove product</button>
+  </fieldset>
+</template>
+
+
+
 <script src="{{ asset('js/orders.js') }}"></script>
 </body>
 </html>

@@ -33,13 +33,18 @@ th,td{padding:12px;border-bottom:1px solid #ccc;text-align:left}
 
 <table>
   <tr><th>Item</th><th>Bags</th><th>Bag size</th><th>Rate per kg</th><th class="right">Amount</th></tr>
-  <tr>
-    <td>{{ $order->product }}</td>
-    <td>{{ $order->quantity }}</td>
-    <td>{{ $order->bag_kg }} kg</td>
-    <td>Rs. {{ number_format($order->rate_per_kg, 2) }}</td>
-    <td class="right">Rs. {{ number_format($order->total, 2) }}</td>
-  </tr>
+  @foreach ($order->items as $item)
+    <tr>
+      <td>{{ $item->product }}</td>
+      <td>{{ $item->quantity }}</td>
+      <td>{{ $item->bag_kg }} kg</td>
+      <td>Rs. {{ number_format($item->rate_per_kg, 2) }}</td>
+      <td class="right">Rs. {{ number_format($item->amount, 2) }}</td>
+    </tr>
+  @endforeach
+
+
+
 </table>
 
 <p class="right total">Total: Rs. {{ number_format($order->total, 2) }}</p>
@@ -76,8 +81,9 @@ th,td{padding:12px;border-bottom:1px solid #ccc;text-align:left}
         'Customer: ' . $order->customer_name,
         'Address: ' . $order->address,
         '',
-        $order->product,
-        $order->quantity . ' x ' . $order->bag_kg . ' kg @ Rs. ' . number_format($order->rate_per_kg, 2) . '/kg',
+      ...$order->items->map(fn ($i) => $i->product . "\n" . $i->quantity . ' x ' . $i->bag_kg
+      . ' kg @ Rs. ' . number_format($i->rate_per_kg, 2) . '/kg = Rs. ' . number_format($i->amount, 2))->all(),
+
         '*Total: Rs. ' . number_format($order->total, 2) . '*',
         '',
         'Payment: ' . $payment,

@@ -63,7 +63,7 @@ function render() {
     const row = rows.insertRow();
     cell(row, order.id);
     cell(row, `${order.customer_name}, ${order.phone}, ${order.address}`);
-    cell(row, `${order.product}: ${order.quantity} × ${order.bag_kg} kg`);
+    cell(row, order.items.map((i) => `${i.product}: ${i.quantity} × ${i.bag_kg} kg`).join(', '));
     cell(row, `Rs. ${Number(order.total).toLocaleString('en-PK')}`);
     cell(row, order.status);
    const label = order.payment_received ? 'Received' : 'Not received';
@@ -91,6 +91,10 @@ function openForm(order = null) {
     field.value = typeof value === 'boolean' ? Number(value) : value;
     }
   }
+
+  $('items').replaceChildren();
+  if (order) order.items.forEach((item) => addItem(item));
+  else addItem();
   updateDateField();
   dialog.showModal();
   dialog.showModal();
@@ -113,12 +117,42 @@ async function remove(order) {
   }
 }
 
+function readItems() {
+  return [...$('items').children].map((box) => Object.fromEntries(
+    [...box.querySelectorAll('[data-field]')].map((el) => [el.dataset.field, el.value]),
+  ));
+}
+
+function updateTotal() {
+  const total = readItems().reduce((sum, i) => sum + i.bag_kg * i.quantity * i.rate_per_kg, 0);
+  $('orderTotal').textContent = `Total: Rs. ${total.toLocaleString('en-PK')}`;
+}
+
+function addItem(item) {
+  const box = $('itemTemplate').content.firstElementChild.cloneNode(true);
+  if (item) {
+    for (const el of box.querySelectorAll('[data-field]')) el.value = item[el.dataset.field];
+  }
+  box.querySelector('[data-remove]').addEventListener('click', () => {
+    if ($('items').children.length > 1) box.remove(); // keep at least one
+    updateTotal();
+  });
+  $('items').append(box);
+  updateTotal();
+}
+
+$('addItem').addEventListener('click', () => addItem());
+$('items').addEventListener('input', updateTotal);
+
+
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const save = event.submitter;
   save.disabled = true; // stops double orders from double clicks
   try {
     const data = Object.fromEntries(new FormData(form));
+    data.items = readItems();
     await api(editingId ? `/orders/${editingId}` : '/orders', editingId ? 'PUT' : 'POST', data);
     dialog.close();
     await load();
