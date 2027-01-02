@@ -25,11 +25,12 @@ dialog input{display:block;width:100%;box-sizing:border-box}
 </header>
 <main>
   <p id="message" role="status">Loading…</p>
-  <h2>Stock received by brand</h2>
+  <h2>Current stock by brand</h2>
   <table>
-    <thead><tr><th>Brand and rice</th><th>Packets</th><th>Total kg</th></tr></thead>
+    <thead><tr><th>Brand and rice</th><th>Packets</th><th>Total kg</th><th>Change</th></tr></thead>
     <tbody id="summary"></tbody>
   </table>
+
   <h2>Stock entries</h2>
   <table>
     <thead><tr><th>Date</th><th>Brand</th><th>Rice</th><th>Packets (25 kg)</th><th>Price per packet</th><th>Actions</th></tr></thead>

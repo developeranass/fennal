@@ -36,17 +36,25 @@ async function load() {
     $('summary').replaceChildren();
     $('message').textContent = stocks.length ? '' : 'No stock yet. Select "Add stock".';
 
-    const totals = {};
+    const groups = {};
     for (const s of stocks) {
       const name = `${s.brand.trim()} - ${s.rice_type.trim()}`;
-      totals[name] = (totals[name] || 0) + s.packets;
+      (groups[name] ||= []).push(s); // newest entry comes first
 
       addRow('rows', [s.received_on, s.brand, s.rice_type, s.packets, `Rs. ${s.price_per_packet}`])
         .insertCell()
         .append(button('Edit', () => openForm(s)), button('Delete', () => remove(s)));
     }
-    for (const [name, packets] of Object.entries(totals)) {
-      addRow('summary', [name, packets, packets * 25]);
+
+    for (const [name, entries] of Object.entries(groups)) {
+      const packets = entries.reduce((sum, s) => sum + s.packets, 0);
+      const oldest = entries.findLast((s) => s.packets > 0);
+
+      const minus = button('−', () => { minus.disabled = true; adjust(oldest, -1); });
+      const plus = button('+', () => { plus.disabled = true; adjust(entries[0], 1); });
+      minus.disabled = !oldest;
+
+      addRow('summary', [name, packets, packets * 25]).insertCell().append(minus, plus);
     }
   } catch (error) {
     $('message').textContent = error.message;
@@ -84,6 +92,17 @@ async function remove(stock) {
     $('message').textContent = error.message;
   }
 }
+
+async function adjust(stock, change) {
+  try {
+    await api(`/stocks/${stock.id}/adjust`, 'POST', { change });
+    await load();
+  } catch (error) {
+    $('message').textContent = error.message;
+  }
+}
+
+
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();

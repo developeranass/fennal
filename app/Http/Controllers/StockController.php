@@ -41,4 +41,19 @@ class StockController extends Controller
             'received_on' => ['required', 'date'],
         ]);
     }
+    public function adjust(Request $request, Stock $stock)
+    {
+        $change = (int) $request->validate(['change' => ['required', 'integer', 'in:-1,1']])['change'];
+
+        // one database query, so the count can't go below zero
+        $updated = Stock::whereKey($stock->id)
+            ->where('packets', '>=', $change < 0 ? 1 : 0)
+            ->increment('packets', $change);
+
+        abort_if(! $updated, 422, 'No packets left.');
+
+        return $stock->refresh();
+    }
+
+
 }

@@ -18,7 +18,7 @@ Route::middleware('auth')->group(function () {
     /* Inventory */
     Route::view('/inventory', 'inventory');
     Route::apiResource('stocks', \App\Http\Controllers\StockController::class)->except('show');
-
+    Route::post('/stocks/{stock}/adjust', [\App\Http\Controllers\StockController::class, 'adjust']);
 
 
 });
